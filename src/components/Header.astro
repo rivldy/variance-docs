@@ -1,0 +1,229 @@
+---
+/**
+ * Two-layer header, after Kilo's docs: chrome on top, section tabs below.
+ *
+ * Starlight's own Search, SocialIcons, and ThemeSelect are reused as they
+ * are, so Pagefind, the Ctrl K shortcut, and the three-state theme picker
+ * keep working without a reimplementation to maintain. Only the site title
+ * is ours, because it carries the mark and the DOCS label.
+ */
+import Search from '@astrojs/starlight/components/Search.astro';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import Mark from './Mark.astro';
+import { sections, sectionFor } from '../sections';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+const active = sectionFor(Astro.url.pathname);
+---
+
+<div class="v-header" data-has-sidebar={hasSidebar || undefined}>
+	<div class="v-header__top">
+		<a class="v-brand" href="/" aria-label="Variance docs home">
+			<Mark size={26} class="v-brand__mark" />
+			<span class="v-brand__name" translate="no">Variance</span>
+			<span class="v-brand__docs">Docs</span>
+		</a>
+
+		<div class="v-header__search print:hidden">
+			<Search />
+		</div>
+
+		<div class="v-header__right print:hidden">
+			<div class="v-header__social"><SocialIcons /></div>
+			<ThemeSelect />
+		</div>
+	</div>
+
+	<nav class="v-tabs print:hidden" aria-label="Documentation sections">
+		<ul>
+			{
+				sections.map((section) => (
+					<li>
+						<a
+							href={section.href}
+							aria-current={section.slug === active?.slug ? 'true' : undefined}
+							class:list={{ 'is-active': section.slug === active?.slug }}
+						>
+							{section.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+</div>
+
+<style>
+	.v-header {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+
+	.v-header__top {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		height: var(--v-header-top);
+		padding-inline: var(--sl-nav-pad-x);
+		flex: none;
+	}
+
+	/* Room for Starlight's fixed mobile menu button. */
+	@media (max-width: 49.99rem) {
+		.v-header[data-has-sidebar] .v-header__top {
+			padding-inline-end: calc(var(--sl-nav-pad-x) + 2.75rem);
+		}
+	}
+
+	.v-brand {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		text-decoration: none;
+		white-space: nowrap;
+		min-width: 0;
+	}
+
+	.v-brand :global(.v-brand__mark) {
+		color: var(--v-violet);
+		flex: none;
+	}
+
+	.v-brand__name {
+		font-family: var(--v-mono);
+		font-size: 1.0625rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: var(--sl-color-white);
+	}
+
+	.v-brand__docs {
+		font-family: var(--v-mono);
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--sl-color-gray-3);
+		border-inline-start: 1px solid var(--sl-color-hairline-light);
+		padding-inline-start: 0.625rem;
+		margin-inline-start: 0.125rem;
+	}
+
+	.v-header__search {
+		margin-inline-start: auto;
+	}
+
+	.v-header__right {
+		display: none;
+	}
+
+	@media (min-width: 50rem) {
+		.v-header__top {
+			display: grid;
+			grid-template-columns: 1fr minmax(0, 26rem) 1fr;
+		}
+
+		.v-header__search {
+			margin-inline-start: 0;
+			width: 100%;
+		}
+
+		.v-header__search :global(site-search),
+		.v-header__search :global(button[data-open-modal]) {
+			width: 100%;
+			max-width: none;
+		}
+
+		.v-header__right {
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+			gap: 1.25rem;
+		}
+
+		.v-header__social {
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		.v-header__social :global(a) {
+			color: var(--sl-color-gray-3);
+			display: flex;
+		}
+
+		.v-header__social :global(a:hover) {
+			color: var(--sl-color-white);
+		}
+	}
+
+	/* Section tabs. On a phone they scroll sideways rather than wrapping or
+	   disappearing — five sections don't fit in 390px, and hiding them
+	   would leave the sidebar as the only way across the docs. */
+	.v-tabs {
+		height: var(--v-header-tabs);
+		flex: none;
+		border-top: 1px solid var(--sl-color-hairline);
+		overflow-x: auto;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.v-tabs::-webkit-scrollbar {
+		display: none;
+	}
+
+	.v-tabs ul {
+		display: flex;
+		align-items: stretch;
+		gap: 0.25rem;
+		height: 100%;
+		margin: 0;
+		padding-inline: calc(var(--sl-nav-pad-x) - 0.75rem);
+		list-style: none;
+		width: max-content;
+		min-width: 100%;
+	}
+
+	.v-tabs li {
+		display: flex;
+	}
+
+	.v-tabs a {
+		position: relative;
+		display: flex;
+		align-items: center;
+		padding-inline: 0.75rem;
+		font-size: 0.875rem;
+		font-weight: 500;
+		color: var(--sl-color-gray-3);
+		text-decoration: none;
+		white-space: nowrap;
+		transition: color 0.15s ease;
+	}
+
+	.v-tabs a:hover {
+		color: var(--sl-color-white);
+	}
+
+	.v-tabs a.is-active {
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+
+	.v-tabs a.is-active::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0.75rem;
+		bottom: -1px;
+		height: 2px;
+		background: var(--v-violet);
+		border-radius: 2px 2px 0 0;
+	}
+
+	.v-tabs a:focus-visible {
+		outline-offset: -2px;
+	}
+</style>

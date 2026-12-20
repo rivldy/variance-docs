@@ -1,0 +1,614 @@
+/*
+ * Variance docs — design tokens and documentation chrome.
+ *
+ * The language borrows from kilo.ai (warm neutrals, monospace display type,
+ * hairline borders, uppercase eyebrow labels, one accent used sparingly),
+ * but the identity is the bot's own: violet #8b5cf6 from `theme.ts`, with
+ * the per-feature surface colours beside it. No Kilo yellow, logo, or copy.
+ *
+ * One thing worth knowing before anyone "fixes" the violet back to the
+ * brand hex: #8b5cf6 fails WCAG AA for body text in both themes (4.05:1 on
+ * the light background, 4.34:1 on the dark one). Text therefore uses a
+ * darker violet in light mode and a brighter one in dark mode, and the
+ * exact brand colour appears where contrast isn't load-bearing — borders,
+ * glows, the mark, embed edges.
+ *
+ * This file is deliberately unlayered. Starlight ships its styles in
+ * cascade layers, so unlayered rules here win without !important.
+ */
+
+:root,
+::backdrop {
+	/* Brand, from the bot's src/utils/theme.ts */
+	--v-violet: #8b5cf6;
+	--v-anime: #6366f1;
+	--v-manga: #14b8a6;
+	--v-schedule: #0ea5e9;
+	--v-quiz: #d946ef;
+	--v-versus: #f97316;
+	--v-gold: #eab308;
+	--v-warning: #f59e0b;
+	--v-danger: #ef4444;
+	--v-success: #22c55e;
+
+	--v-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo,
+		Consolas, monospace;
+	--v-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+		Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+	--sl-font: var(--v-sans);
+	--sl-font-mono: var(--v-mono);
+
+	--sl-line-height: 1.7;
+	--sl-line-height-headings: 1.2;
+	--sl-content-width: 46rem;
+	--sl-sidebar-width: 17.5rem;
+	--sl-sidebar-pad-x: 1.25rem;
+	/* Two header rows: 3.5rem of chrome, 2.5rem of section tabs. */
+	--sl-nav-height: 6rem;
+	--v-header-top: 3.5rem;
+	--v-header-tabs: 2.5rem;
+}
+
+@media (min-width: 50em) {
+	:root {
+		--sl-nav-height: 6.25rem;
+		--v-header-top: 3.75rem;
+	}
+}
+
+/* ------------------------------------------------------------------ dark */
+
+:root,
+::backdrop {
+	--sl-color-white: #f0e9de; /* headings */
+	--sl-color-gray-1: #e3dccf;
+	--sl-color-gray-2: #d8d0c4; /* body */
+	--sl-color-gray-3: #a79e92; /* muted */
+	--sl-color-gray-4: #6e665c;
+	--sl-color-gray-5: #3a342e;
+	--sl-color-gray-6: #24201c;
+	--sl-color-black: #161412; /* page */
+
+	--sl-color-text: var(--sl-color-gray-2);
+	--sl-color-bg: var(--sl-color-black);
+	--sl-color-bg-nav: #181512;
+	--sl-color-bg-sidebar: var(--sl-color-black);
+	--sl-color-bg-inline-code: #28221e;
+	--sl-color-hairline: #2e2925;
+	--sl-color-hairline-light: #332d28;
+	--sl-color-hairline-shade: #2e2925;
+	--sl-color-backdrop-overlay: rgba(12, 10, 9, 0.7);
+
+	--sl-color-accent-low: #2e2450;
+	--sl-color-accent: #a78bfa;
+	--sl-color-accent-high: #c4b5fd;
+	--sl-color-text-accent: #c4b5fd;
+	--sl-color-bg-accent: #7c3aed;
+	--sl-color-text-invert: #161022;
+
+	--v-surface: #1d1a17;
+	--v-surface-raised: #24201c;
+	--v-table-head: #201c19;
+	--v-active-bg: #2e2450;
+	--v-active-text: #ddd6fe;
+	--v-hover-bg: #211d1a;
+	--v-code-text: #ddd6fe;
+	--v-focus: #c4b5fd;
+	--v-dot: rgba(240, 233, 222, 0.07);
+
+	--sl-color-blue-low: #1e2033;
+	--sl-color-blue: #818cf8;
+	--sl-color-blue-high: #c7d2fe;
+	--sl-color-purple-low: #2a2145;
+	--sl-color-purple: #a78bfa;
+	--sl-color-purple-high: #ddd6fe;
+	--sl-color-orange-low: #332412;
+	--sl-color-orange: #fbbf24;
+	--sl-color-orange-high: #fde68a;
+	--sl-color-red-low: #361a1a;
+	--sl-color-red: #f87171;
+	--sl-color-red-high: #fecaca;
+	--sl-color-green-low: #16301f;
+	--sl-color-green: #4ade80;
+	--sl-color-green-high: #bbf7d0;
+
+	--sl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+	--sl-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+	--sl-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+/* ----------------------------------------------------------------- light */
+
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+	--sl-color-white: #1c1917; /* headings */
+	--sl-color-gray-1: #292524;
+	--sl-color-gray-2: #44403c; /* body */
+	--sl-color-gray-3: #6b6560; /* muted */
+	--sl-color-gray-4: #9c948a;
+	--sl-color-gray-5: #d6d0c4;
+	--sl-color-gray-6: #ede9e1;
+	--sl-color-gray-7: #f4f1ea;
+	--sl-color-black: #fafaf8; /* page */
+
+	--sl-color-text: var(--sl-color-gray-2);
+	--sl-color-bg: var(--sl-color-black);
+	--sl-color-bg-nav: #fafaf8;
+	--sl-color-bg-sidebar: var(--sl-color-black);
+	--sl-color-bg-inline-code: #efeae2;
+	--sl-color-hairline: #e3ddd2;
+	--sl-color-hairline-light: #e9e3d8;
+	--sl-color-hairline-shade: #e3ddd2;
+	--sl-color-backdrop-overlay: rgba(41, 37, 36, 0.55);
+
+	--sl-color-accent-low: #ede9fe;
+	--sl-color-accent: #7c3aed;
+	--sl-color-accent-high: #5b21b6;
+	--sl-color-text-accent: #6d28d9;
+	--sl-color-bg-accent: #7c3aed;
+	--sl-color-text-invert: #ffffff;
+
+	--v-surface: #ffffff;
+	--v-surface-raised: #f4f1ea;
+	--v-table-head: #f1eee7;
+	--v-active-bg: #ede9fe;
+	--v-active-text: #5b21b6;
+	--v-hover-bg: #f1ede5;
+	--v-code-text: #4c1d95;
+	--v-focus: #6d28d9;
+	--v-dot: rgba(28, 25, 23, 0.08);
+
+	--sl-color-blue-low: #eceffa;
+	--sl-color-blue: #4f46e5;
+	--sl-color-blue-high: #3730a3;
+	--sl-color-purple-low: #ede9fe;
+	--sl-color-purple: #7c3aed;
+	--sl-color-purple-high: #5b21b6;
+	--sl-color-orange-low: #fdf0dc;
+	--sl-color-orange: #b45309;
+	--sl-color-orange-high: #92400e;
+	--sl-color-red-low: #fdecec;
+	--sl-color-red: #b91c1c;
+	--sl-color-red-high: #991b1b;
+	--sl-color-green-low: #e3f2e7;
+	--sl-color-green: #15803d;
+	--sl-color-green-high: #166534;
+
+	--sl-shadow-sm: 0 1px 2px rgba(41, 37, 36, 0.06);
+	--sl-shadow-md: 0 8px 24px rgba(41, 37, 36, 0.08);
+	--sl-shadow-lg: 0 24px 64px rgba(41, 37, 36, 0.14);
+}
+
+/* ----------------------------------------------------------------- basics */
+
+body {
+	font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-white);
+}
+
+:focus-visible {
+	outline: 2px solid var(--v-focus);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* The fixed header owns its own padding, because our Header component
+   lays out two rows and the tab row has to run edge to edge. */
+header.header {
+	padding: 0;
+	background: var(--sl-color-bg-nav);
+	border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+/* Starlight centres the mobile menu button in the whole nav height, which
+   would leave it floating between the two header rows. Pin it to the top
+   row instead, and make it look like the rest of the chrome rather than a
+   floating disc. */
+.sl-menu-button {
+	top: calc((var(--v-header-top) - var(--sl-menu-button-size)) / 2);
+	border: 1px solid var(--sl-color-hairline-light);
+	border-radius: 0.5rem;
+	background: var(--v-surface);
+	color: var(--sl-color-white);
+	box-shadow: none;
+}
+
+.sidebar-pane {
+	background: var(--sl-color-bg);
+	border-inline-end: 1px solid var(--sl-color-hairline);
+}
+
+/* ---------------------------------------------------------------- sidebar */
+
+.sidebar-content {
+	padding-top: 1.5rem;
+}
+
+/* Group labels: small, mono, uppercase, widely tracked. The caret stays,
+   because collapsing a section is genuinely useful here. */
+.sidebar-content summary {
+	padding-block: 0.35rem;
+}
+
+.sidebar-content .large {
+	font-family: var(--v-mono);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--sl-color-gray-3);
+}
+
+.sidebar-content .caret {
+	color: var(--sl-color-gray-4);
+}
+
+.sidebar-content .top-level > li + li {
+	margin-top: 1.5rem;
+}
+
+/* Drop the vertical rule Starlight draws beside nested items — the active
+   pill does the orienting now, and the rule fights it. */
+.sidebar-content ul ul li {
+	margin-inline-start: 0;
+	border-inline-start: 0;
+	padding-inline-start: 0;
+}
+
+.sidebar-content a {
+	border-radius: 0.375rem;
+	padding: 0.4rem 0.625rem;
+	font-size: 0.875rem;
+	line-height: 1.45;
+	color: var(--sl-color-gray-2);
+}
+
+.sidebar-content a:hover,
+.sidebar-content a:focus {
+	background: var(--v-hover-bg);
+	color: var(--sl-color-white);
+}
+
+.sidebar-content [aria-current='page'],
+.sidebar-content [aria-current='page']:hover,
+.sidebar-content [aria-current='page']:focus {
+	background: var(--v-active-bg);
+	color: var(--v-active-text);
+	font-weight: 600;
+}
+
+/* ---------------------------------------------------------- page content */
+
+.content-panel {
+	padding-block: 2rem;
+}
+
+.content-panel + .content-panel {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.sl-markdown-content {
+	font-size: 1rem;
+	line-height: 1.7;
+}
+
+.sl-markdown-content :is(h2, h3, h4):not(:where(.not-content *)) {
+	color: var(--sl-color-white);
+	letter-spacing: -0.015em;
+}
+
+.sl-markdown-content h2:not(:where(.not-content *)) {
+	font-size: 1.625rem;
+	font-weight: 650;
+	margin-top: 2.75rem;
+	padding-top: 1.75rem;
+	border-top: 1px solid var(--sl-color-hairline);
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)) {
+	font-size: 1.1875rem;
+	font-weight: 650;
+	margin-top: 2rem;
+}
+
+.sl-markdown-content h4:not(:where(.not-content *)) {
+	font-size: 1rem;
+	font-weight: 650;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+	color: var(--sl-color-text-accent);
+	text-decoration-color: color-mix(
+		in srgb,
+		var(--sl-color-text-accent) 40%,
+		transparent
+	);
+	text-underline-offset: 0.18em;
+}
+
+.sl-markdown-content a:hover:not(:where(.not-content *)) {
+	color: var(--sl-color-text-accent);
+	text-decoration-color: currentColor;
+}
+
+.sl-markdown-content strong:not(:where(.not-content *)) {
+	color: var(--sl-color-white);
+	font-weight: 650;
+}
+
+/* Inline code reads as a chip, not as highlighted prose. */
+.sl-markdown-content code:not(:where(.not-content *)) {
+	font-family: var(--v-mono);
+	font-size: 0.8125em;
+	font-weight: 500;
+	color: var(--v-code-text);
+	background: var(--sl-color-bg-inline-code);
+	border: 1px solid var(--sl-color-hairline-light);
+	border-radius: 0.25rem;
+	padding: 0.1rem 0.32rem;
+	overflow-wrap: anywhere;
+}
+
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+	border-inline-start: 2px solid var(--sl-color-gray-5);
+	color: var(--sl-color-gray-3);
+}
+
+/* Tables: faint warm header, hairlines, no zebra. Starlight makes the
+   table itself the scroll container, so the border has to live on it. */
+.sl-markdown-content table:not(:where(.not-content *)) {
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 0.5rem;
+	font-size: 0.9063rem;
+	line-height: 1.6;
+}
+
+.sl-markdown-content thead:not(:where(.not-content *)) {
+	background: var(--v-table-head);
+}
+
+.sl-markdown-content th:not(:where(.not-content *)) {
+	font-family: var(--v-mono);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--sl-color-gray-2);
+	padding-block: 0.625rem;
+}
+
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+	border-bottom: 1px solid var(--sl-color-hairline);
+	padding: 0.625rem 1rem;
+}
+
+.sl-markdown-content
+	:is(th:first-child, td:first-child):not(:where(.not-content *)) {
+	padding-inline-start: 1rem;
+}
+
+.sl-markdown-content
+	:is(th:last-child, td:last-child):not(:where(.not-content *)) {
+	padding-inline-end: 1rem;
+}
+
+.sl-markdown-content tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+/* Callouts: 3px edge, tinted surface, small mono label. */
+.starlight-aside {
+	border: 1px solid
+		color-mix(in srgb, var(--sl-color-asides-border) 28%, transparent);
+	border-inline-start: 3px solid var(--sl-color-asides-border);
+	border-radius: 0.5rem;
+	padding: 1rem 1.125rem;
+	color: var(--sl-color-text);
+}
+
+.starlight-aside__title {
+	font-family: var(--v-mono);
+	font-size: 0.75rem;
+	font-weight: 650;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	line-height: 1.5;
+}
+
+.starlight-aside__icon {
+	font-size: 1.15em;
+}
+
+.starlight-aside__content {
+	font-size: 0.9375rem;
+}
+
+/* Code blocks stay dark in both themes (see `expressiveCode` in
+   astro.config.ts). This only tidies the frame around them. */
+.expressive-code .frame {
+	border-radius: 0.5rem;
+	box-shadow: none;
+}
+
+.expressive-code pre {
+	border: 1px solid #2e2925;
+	font-family: var(--v-mono);
+}
+
+.expressive-code .copy button {
+	border-radius: 0.375rem;
+}
+
+/* ------------------------------------------------------- table of contents */
+
+.right-sidebar {
+	border-inline-start: 0;
+}
+
+.right-sidebar-panel h2 {
+	font-family: var(--v-mono);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--sl-color-gray-3);
+	margin-bottom: 0.875rem;
+}
+
+.right-sidebar-panel nav > ul {
+	border-inline-start: 1px solid var(--sl-color-hairline);
+	padding-inline-start: 0;
+}
+
+.right-sidebar-panel a {
+	padding: 0.3rem 0 0.3rem 1rem;
+	margin-inline-start: -1px;
+	border-inline-start: 1px solid transparent;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: var(--sl-color-gray-3);
+}
+
+.right-sidebar-panel a:hover {
+	color: var(--sl-color-white);
+}
+
+.right-sidebar-panel a[aria-current='true'] {
+	color: var(--sl-color-text-accent);
+	border-inline-start-color: var(--sl-color-accent);
+	font-weight: 600;
+}
+
+/* Starlight indents TOC levels with padding on the list item; keep the
+   indent, but let the active rule stay flush with the hairline. */
+.right-sidebar-panel li {
+	padding-inline-start: 0;
+}
+
+.right-sidebar-panel ul ul a {
+	padding-inline-start: 1.75rem;
+}
+
+/* -------------------------------------------------------------- pagination */
+
+.pagination-links {
+	gap: 0.75rem;
+	margin-top: 1rem;
+}
+
+.pagination-links a {
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 0.5rem;
+	background: var(--v-surface);
+	box-shadow: none;
+	padding: 1rem 1.125rem;
+	font-family: var(--v-mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--sl-color-gray-3);
+	transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.pagination-links a:hover {
+	border-color: var(--sl-color-accent);
+	background: var(--v-hover-bg);
+}
+
+.pagination-links .link-title {
+	display: inline-block;
+	margin-top: 0.35rem;
+	font-family: var(--v-sans);
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	text-transform: none;
+	color: var(--sl-color-white);
+}
+
+.pagination-links svg {
+	color: var(--sl-color-accent);
+	width: 1.125rem;
+}
+
+/* ------------------------------------------------------------------ search */
+
+site-search button[data-open-modal] {
+	border: 1px solid var(--sl-color-hairline-light);
+	border-radius: 0.5rem;
+	background: var(--v-surface-raised);
+	color: var(--sl-color-gray-3);
+	font-size: 0.875rem;
+	height: 2.25rem;
+}
+
+site-search button[data-open-modal]:hover {
+	border-color: var(--sl-color-gray-4);
+	color: var(--sl-color-white);
+}
+
+site-search button > kbd {
+	font-family: var(--v-mono);
+	background: var(--sl-color-bg);
+	border: 1px solid var(--sl-color-hairline-light);
+	border-radius: 0.25rem;
+	color: var(--sl-color-gray-3);
+}
+
+site-search dialog {
+	background: var(--sl-color-bg-nav);
+	border: 1px solid var(--sl-color-hairline-light);
+	border-radius: 0.75rem;
+}
+
+/* ------------------------------------------------------- shared eyebrow */
+
+.v-eyebrow {
+	font-family: var(--v-mono);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--sl-color-text-accent);
+}
+
+/* A settings table on a phone scrolls sideways rather than breaking
+   `max_messages` across two lines. */
+.sl-markdown-content table code:not(:where(.not-content *)) {
+	white-space: nowrap;
+}
+
+@media (max-width: 36rem) {
+	.sl-markdown-content table:not(:where(.not-content *)) {
+		font-size: 0.8438rem;
+	}
+	.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+		padding: 0.5625rem 0.625rem;
+	}
+	.sl-markdown-content
+		:is(th:first-child, td:first-child):not(:where(.not-content *)) {
+		padding-inline-start: 0.75rem;
+	}
+	.sl-markdown-content table code:not(:where(.not-content *)) {
+		font-size: 0.75rem;
+		padding-inline: 0.25rem;
+	}
+}

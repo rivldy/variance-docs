@@ -3,89 +3,342 @@ title: Variance
 description: A Discord bot for server moderation and anime & manga.
 template: splash
 hero:
-  tagline: Server moderation that explains itself, plus anime and manga lookup, tracking, and games — in one bot.
+  # The headline and the Discord illustration live in
+  # src/components/Hero.astro, because neither fits in frontmatter. These
+  # buttons are the part worth editing from here.
   actions:
     - text: Get started
       link: ./getting-started/invite/
-      icon: right-arrow
-    - text: Command reference
-      link: ./reference/commands/
-      variant: minimal
+    - text: How automod works
+      link: ./moderation/automod/
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Icon } from '@astrojs/starlight/components';
+import Mark from '../../components/Mark.astro';
 
-Variance won't ban anyone without somewhere to write it down. That's the whole
-temperament in one rule: moderation commands refuse to run until an admin has
-chosen a modlog channel, automod quotes what it caught with the links defanged,
-and a refusal always says which permission is missing instead of failing quietly
-where nobody's looking.
+{/* `not-content` is Starlight's own escape hatch from Markdown styling.
+    The homepage is laid out, not written, so it doesn't want prose margins. */}
 
-The anime half runs on the same instinct. Browsing answers privately, so a channel
-doesn't fill up with other people's searches, and `share:true` is how a result
-reaches everyone on purpose. Ambiguous titles get a menu rather than a guess,
-explicit titles follow Discord's own age-restricted flag on the channel, and
-nothing posts on a schedule until an admin picks a channel and turns it on.
+<div class="v-landing not-content">
 
-<CardGrid>
-	<Card title="Automod" icon="approve-check">
-		Phishing links, profanity, mention spam, and message spam, scanned on edit as
-		well as on arrival. It's on by default with thresholds you can move per server,
-		a word list you can extend past the English default, and escalation that turns
-		three violations in a day into a timeout.
-	</Card>
-	<Card title="Moderation" icon="pencil">
-		Warns, kicks, bans, timeouts, and bulk deletion, all written to one history and
-		one modlog. Moderators can't act sideways or upwards, confirmations stay private,
-		and the person on the receiving end gets a DM that explains what happened.
-	</Card>
-	<Card title="Anime & manga" icon="open-book">
-		Search titles, characters, people, and studios, then drill into episodes, staff,
-		related entries, reviews, and trailers. Seasons, a broadcast schedule with
-		countdowns, top lists, and a watchlist of your own. Data comes from MyAnimeList
-		via Tenrai.
-	</Card>
-	<Card title="Games and scheduled posts" icon="star">
-		A multiple-choice quiz with pictures the bot re-uploads itself and a server
-		leaderboard, versus polls that keep counting through a restart, and follow
-		notifications, a season digest, and an anime of the day in a channel an admin
-		chooses.
-	</Card>
-</CardGrid>
+	<div class="v-stats">
+		<div class="v-stat">
+			<p class="v-stat__value">4</p>
+			<p class="v-stat__label">Automod rules, and that's the whole list. No caps filter, no intent
+				guessing.</p>
+		</div>
+		<div class="v-stat">
+			<p class="v-stat__value">9</p>
+			<p class="v-stat__label">Permissions in the invite. Administrator isn't one of them, and neither
+				is Manage Roles.</p>
+		</div>
+		<div class="v-stat">
+			<p class="v-stat__value">23</p>
+			<p class="v-stat__label">Slash commands across moderation, lookup, tracking, and games. No prefix
+				to collide with.</p>
+		</div>
+		<div class="v-stat">
+			<p class="v-stat__value">60<span>s</span></p>
+			<p class="v-stat__label">A quiz round. Long enough to read a synopsis, short enough to stay a game.</p>
+		</div>
+	</div>
 
-## Starting out
+	<section class="v-section">
+		<div class="v-section__head">
+			<p class="v-eyebrow">The temperament</p>
+			<h2>One rule explains most of the rest.</h2>
+			<p class="v-section__sub">Variance would rather refuse in plain words than act somewhere nobody's
+				looking.</p>
+		</div>
 
-Setup is short, but the order matters a little. Automod starts working the moment
-the bot joins, while manual moderation waits for a modlog, so the modlog is worth
-doing first rather than eventually.
+		<div class="v-principles">
+			<div class="v-principle">
+				<p class="v-principle__label">Moderation</p>
+				<p><strong>Nothing happens without a record.</strong> Moderation commands
+					refuse to run until an admin has chosen a modlog channel, because a log
+					that quietly lands in public is worse than being made to choose. Automod
+					quotes what it caught with the links defanged, so a tired moderator at
+					2am can't click the phishing link the report is about. And when the bot
+					can't do something, it names the permission that's missing instead of
+					failing where nobody can see it fail.</p>
+			</div>
+			<div class="v-principle">
+				<p class="v-principle__label">Anime &amp; manga</p>
+				<p><strong>The same instinct, pointed the other way.</strong> Browsing
+					answers privately, so a channel doesn't fill up with other people's
+					searches, and <code>share:true</code> is how a result reaches everyone
+					on purpose. Ambiguous titles get a menu rather than a guess, explicit
+					titles follow Discord's own age-restricted flag on the channel, and
+					nothing posts on a schedule until an admin picks a channel and turns it
+					on.</p>
+			</div>
+		</div>
+	</section>
 
-1. [Invite the bot](./getting-started/invite/), and put its role above the roles you
-   expect it to moderate. The invite asks for nine permissions and Administrator
-   isn't one of them — [permissions](./getting-started/permissions/) explains each
-   one, including what still works if you grant only part of the set.
-2. [First setup](./getting-started/first-setup/) covers the modlog, who counts as a
-   moderator, the automod defaults worth changing, and the optional anime channel.
+	<section class="v-section">
+		<div class="v-section__head v-section__head--center">
+			<p class="v-eyebrow">What's in the bot</p>
+			<h2>Two jobs, one set of manners.</h2>
+			<p class="v-section__sub">Every feature below is documented from the code that runs it, including
+				the parts it deliberately doesn't do.</p>
+		</div>
 
-## Where to go next
+		<div class="v-cards">
+			<article class="v-card v-card--7 v-card--amber">
+				<div class="v-card__icon"><Icon name="approve-check-circle" /></div>
+				<p class="v-eyebrow">Automod</p>
+				<h3>It reads edits, too.</h3>
+				<p>Phishing links, profanity, mention spam, and message spam, scanned when
+					a message arrives and again when it's edited — so turning an old message
+					into a phishing link doesn't get around it. It's on by default, which is
+					exactly why the modlog is worth doing first.</p>
+				<div class="v-codes">
+					<code>phishing</code>
+					<code>mentions</code>
+					<code>spam</code>
+				</div>
+				<ul>
+					<li>Three report codes for four rules — <code>spam</code> covers profanity too, and the reason line tells them apart</li>
+					<li>Thresholds you can move per server, and a word list you can extend past the English default</li>
+					<li>Escalation that turns three violations in a day into a timeout, with a DM explaining why</li>
+					<li><code>delete_offending:false</code> turns it into a reporter, if you'd rather watch first</li>
+				</ul>
+				<a class="v-card__link" href="./moderation/automod/">Read the automod docs <span>→</span></a>
+			</article>
 
-- Setting up rules? [Automod](./moderation/automod/) covers what each filter does and
-  what it deliberately doesn't do, and [the modlog](./moderation/modlog/) shows what
-  lands in the record.
-- Here for anime? [Lookup and search](./anime-manga/lookup/) is the main entry point,
-  [watchlists and alerts](./anime-manga/watchlist-and-alerts/) covers tracking and the
-  scheduled posts, and [explicit content](./anime-manga/explicit-content/) explains why
-  some genres only show up in age-restricted channels.
-- Want the exact syntax for something? Discord's own command picker is the accurate
-  source for now, for the reason below.
+			<article class="v-card v-card--5 v-card--violet">
+				<div class="v-card__icon"><Icon name="pencil" /></div>
+				<p class="v-eyebrow">Moderation</p>
+				<h3>One history, one modlog.</h3>
+				<p>Warns, kicks, bans, timeouts, and bulk deletion, all written down in the
+					same shape so the channel can be scanned for “what happened tonight” and
+					searched for one person's name.</p>
+				<ul>
+					<li>Moderators can't act sideways or upwards</li>
+					<li>Confirmations stay private; the person on the receiving end gets a DM that explains it</li>
+					<li>What doesn't get logged is documented too, audit-log hole included</li>
+				</ul>
+				<a class="v-card__link" href="./moderation/manual-moderation/">Manual moderation <span>→</span></a>
+			</article>
 
-:::note[Two parts of these docs aren't finished]
-The [command reference](./reference/commands/) is still a placeholder. It'll be
-generated from the bot's own command definitions rather than written by hand, and
-that pipeline hasn't been built, so there's deliberately no hand-copied list here to
-go stale in the meantime. The guides do show real commands where a task needs one.
+			<article class="v-card v-card--5 v-card--anime">
+				<div class="v-card__icon"><Icon name="open-book" /></div>
+				<p class="v-eyebrow">Lookup</p>
+				<h3>A menu, not a guess.</h3>
+				<p>Search anime, manga, characters, people, and studios, then drill into
+					episodes, staff, related entries, reviews, and trailers. When a title
+					could mean three things, the bot asks.</p>
+				<ul>
+					<li>Character results name the work each one is known from</li>
+					<li>Very long shows say where the episode list stopped, instead of ending quietly</li>
+					<li>Data from MyAnimeList via Tenrai, credited on every card</li>
+				</ul>
+				<a class="v-card__link" href="./anime-manga/lookup/">Lookup and search <span>→</span></a>
+			</article>
 
-The [privacy policy](./legal/privacy/) and [terms](./legal/terms/) are drafts with the
-facts filled in, not finished legal text. They need a proper pass before the bot goes
-up for Discord verification. The bot also isn't public yet, so the invite page
-describes the invite rather than linking to it.
-:::
+			<article class="v-card v-card--7 v-card--schedule">
+				<div class="v-card__icon"><Icon name="clock" /></div>
+				<p class="v-eyebrow">Tracking &amp; schedules</p>
+				<h3>Nothing posts until you ask it to.</h3>
+				<p>A watchlist of your own, seasons and a broadcast schedule with
+					countdowns in the reader's own time zone, and three scheduled posts that
+					stay off until an admin chooses a channel and switches each one on
+					separately.</p>
+				<ul>
+					<li>Follow notifications, a season digest, and an anime of the day</li>
+					<li>One post per title per slot, in a channel — not a DM per follower</li>
+					<li>Schedules group by Japanese broadcast day unless you say otherwise</li>
+				</ul>
+				<a class="v-card__link" href="./anime-manga/watchlist-and-alerts/">Watchlists and alerts <span>→</span></a>
+			</article>
+
+			<article class="v-card v-card--6 v-card--quiz">
+				<div class="v-card__icon"><Icon name="star" /></div>
+				<p class="v-eyebrow">Games</p>
+				<h3>Polls that survive a restart.</h3>
+				<p>A multiple-choice quiz with pictures the bot re-uploads itself, so they
+					don't vanish when a CDN has a bad day, plus a server leaderboard and
+					versus polls that keep counting through a restart because the votes live
+					in the database.</p>
+				<a class="v-card__link" href="./anime-manga/quiz-versus/">Quiz and versus <span>→</span></a>
+			</article>
+
+			<article class="v-card v-card--6 v-card--manga">
+				<div class="v-card__icon"><Icon name="padlock" /></div>
+				<p class="v-eyebrow">Sharing &amp; explicit content</p>
+				<h3>Private is the default.</h3>
+				<p>Exploration answers only you, and sharing is a decision you make with{' '}
+					<code>share:true</code>. Explicit titles follow Discord's age-restricted
+					flag on the channel you asked in — including in shared lists, where
+					somebody else pressing the buttons gets their own private copy.</p>
+				<a class="v-card__link" href="./anime-manga/explicit-content/">How sharing works <span>→</span></a>
+			</article>
+		</div>
+	</section>
+
+	<section class="v-section">
+		<div class="v-section__head">
+			<p class="v-eyebrow">Starting out</p>
+			<h2>Setup is short. The order matters a little.</h2>
+			<p class="v-section__sub">Automod starts working the moment the bot joins, while manual moderation
+				waits for a modlog. That's the whole reason to do the modlog first rather
+				than eventually.</p>
+		</div>
+
+		<div class="v-steps">
+			<div class="v-step">
+				<p class="v-step__num">01</p>
+				<h3>Invite it, then lift the role</h3>
+				<p><a href="./getting-started/invite/">The invite</a> asks for nine
+					permissions and Administrator isn't one of them.{' '}
+					<a href="./getting-started/permissions/">Permissions</a> explains each
+					one, including what still works if you grant only part of the set. Put the
+					bot's role above the roles you expect it to moderate, or Discord won't let
+					it act on them.</p>
+			</div>
+			<div class="v-step">
+				<p class="v-step__num">02</p>
+				<h3>Give it somewhere to write</h3>
+				<p>Make a staff-only channel and point the bot at it. It checks View Channel,
+					Send Messages, and Embed Links while you're still standing there, and names
+					any that are missing.</p>
+				<p class="v-step__cmd">/modlog set channel:#modlog</p>
+			</div>
+			<div class="v-step">
+				<p class="v-step__num">03</p>
+				<h3>Then tune it</h3>
+				<p><a href="./getting-started/first-setup/">First setup</a> covers who counts
+					as a moderator, the automod defaults most servers change first, and the
+					optional anime channel. If you'd rather look around before automod deletes
+					anything, that's one command too.</p>
+				<p class="v-step__cmd">/modconfig automod show</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="v-section">
+		<div class="v-section__head">
+			<p class="v-eyebrow">Where to go next</p>
+			<h2>Start from the question you have.</h2>
+		</div>
+
+		<div class="v-rows">
+			<a class="v-row" href="./moderation/automod/">
+				<p class="v-row__q">Setting up rules?</p>
+				<p class="v-row__a">Automod covers what each filter does and what it deliberately doesn't do,
+					and the modlog page shows what lands in the record.</p>
+				<span class="v-row__arrow">→</span>
+			</a>
+			<a class="v-row" href="./anime-manga/lookup/">
+				<p class="v-row__q">Here for anime?</p>
+				<p class="v-row__a">Lookup and search is the main entry point. Watchlists covers tracking and
+					the scheduled posts, and explicit content explains why some genres only
+					show up in age-restricted channels.</p>
+				<span class="v-row__arrow">→</span>
+			</a>
+			<a class="v-row" href="./getting-started/permissions/">
+				<p class="v-row__q">Who can run what?</p>
+				<p class="v-row__a">Discord's own permissions split moderation up by command. A whitelisted
+					role doesn't — it passes everything, bans included, and the page says so
+					before you use it.</p>
+				<span class="v-row__arrow">→</span>
+			</a>
+			<a class="v-row" href="./reference/commands/">
+				<p class="v-row__q">Want exact syntax?</p>
+				<p class="v-row__a">Discord's own command picker is the accurate source for now, for the reason
+					in the panel below. The guides do show real commands where a task needs one.</p>
+				<span class="v-row__arrow">→</span>
+			</a>
+		</div>
+	</section>
+
+	<section class="v-section">
+		<div class="v-unfinished">
+			<p class="v-eyebrow">Before you rely on any of this</p>
+			<h2>Two parts of these docs aren't finished.</h2>
+			<div class="v-unfinished__grid">
+				<div>
+					<h3>The command reference</h3>
+					<p>It's still a <a href="./reference/commands/">placeholder</a>. It'll be
+						generated from the bot's own command definitions rather than written by
+						hand, and that pipeline hasn't been built, so there's deliberately no
+						hand-copied list here to go stale in the meantime.</p>
+				</div>
+				<div>
+					<h3>The legal pages</h3>
+					<p>The <a href="./legal/privacy/">privacy policy</a> and{' '}
+						<a href="./legal/terms/">terms</a> are drafts with the facts filled in,
+						not finished legal text. They need a proper pass before the bot goes up
+						for Discord verification.</p>
+				</div>
+				<div>
+					<h3>The invite</h3>
+					<p>There isn't one. The bot isn't public yet, so the{' '}
+						<a href="./getting-started/invite/">invite page</a> describes the invite
+						— its scopes and its exact permissions integer — rather than linking to
+						something that doesn't exist.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="v-closing">
+		<h2>Start with <span>the modlog.</span></h2>
+		<p>It's one command, and it's the difference between a bot you can audit and one
+			that deletes messages into the void.</p>
+		<div class="v-closing__actions">
+			<a class="v-btn v-btn--primary" href="./getting-started/first-setup/">First setup <span aria-hidden="true">→</span></a>
+			<a class="v-btn v-btn--outline" href="./moderation/modlog/">What an entry looks like</a>
+		</div>
+	</section>
+
+	<footer class="v-footer">
+		<div class="v-footer__grid">
+			<div class="v-footer__brand">
+				<Mark size={30} />
+				<p>Variance is a Discord bot for server moderation and anime &amp; manga.
+					These docs are written from the code that runs it.</p>
+			</div>
+			<div>
+				<h3>Getting started</h3>
+				<ul>
+					<li><a href="./getting-started/invite/">Invite the bot</a></li>
+					<li><a href="./getting-started/permissions/">Permissions</a></li>
+					<li><a href="./getting-started/first-setup/">First setup</a></li>
+				</ul>
+			</div>
+			<div>
+				<h3>Moderation</h3>
+				<ul>
+					<li><a href="./moderation/automod/">Automod</a></li>
+					<li><a href="./moderation/manual-moderation/">Manual moderation</a></li>
+					<li><a href="./moderation/modlog/">The modlog</a></li>
+				</ul>
+			</div>
+			<div>
+				<h3>Anime &amp; manga</h3>
+				<ul>
+					<li><a href="./anime-manga/lookup/">Lookup and search</a></li>
+					<li><a href="./anime-manga/seasons-schedule/">Seasons and schedule</a></li>
+					<li><a href="./anime-manga/discovery/">Discovery</a></li>
+					<li><a href="./anime-manga/watchlist-and-alerts/">Watchlists and alerts</a></li>
+					<li><a href="./anime-manga/quiz-versus/">Quiz and versus</a></li>
+				</ul>
+			</div>
+			<div>
+				<h3>Reference</h3>
+				<ul>
+					<li><a href="./reference/commands/">Command reference</a></li>
+					<li><a href="./legal/privacy/">Privacy Policy</a></li>
+					<li><a href="./legal/terms/">Terms of Service</a></li>
+					<li><a href="https://github.com/rivldy/variance-docs">Docs on GitHub</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="v-footer__legal">
+			<p>Anime and manga data from MyAnimeList via Tenrai.</p>
+			<p>The bot isn't public yet.</p>
+		</div>
+	</footer>
+
+</div>
