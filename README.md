@@ -66,11 +66,40 @@ longer explanations will live here, keyed by command name, and get merged with
 the generated data at build time. Regenerating the data must never be able to
 overwrite something a person wrote.
 
+## Deployment
+
+The intended home is <https://variance-docs.pages.dev> on Cloudflare Pages.
+That URL isn't live until the Cloudflare project is connected to this
+repository; the project name is what decides the `pages.dev` subdomain, so it
+has to be created as `variance-docs`. There's deliberately no GitHub Pages
+workflow and no Wrangler configuration here — Pages builds from Git, and the
+build settings live in the dashboard.
+
+Use these values when connecting the repository:
+
+| Cloudflare setting | Value |
+| --- | --- |
+| Project name | `variance-docs` |
+| Production branch | `main` |
+| Framework preset | `Astro` |
+| Build command | `pnpm install --frozen-lockfile && pnpm build` |
+| Build output directory | `dist` |
+| Root directory | leave empty |
+| Build variable `PNPM_VERSION` | `12.30.1` |
+
+Two of those deserve a warning. The Astro preset fills in `npm run build`, so
+replace it with the pnpm command above rather than accepting the preset as-is.
+And `PNPM_VERSION` isn't optional: Cloudflare's Pages build image defaults to
+pnpm 10.11.1 and doesn't read the pinned `packageManager` field, so without
+the variable it would build with a different pnpm than the one that produced
+`pnpm-lock.yaml`. Node needs no dashboard variable, because `.nvmrc` in this
+repository pins 24.22.1, comfortably above Astro's 22.23.4 floor.
+
+`site` in `astro.config.ts` is the `pages.dev` address and there's no `base`,
+because Pages serves the project from the root of its subdomain. If a custom
+domain arrives later, only `site` changes.
+
 ## Not set up yet
 
-- **Hosting.** No GitHub Pages, Cloudflare Pages, or Vercel project exists, and
-  `site` in `astro.config.ts` is left as a TODO on purpose. Starlight uses it
-  for canonical URLs and the sitemap, so a guessed domain is worse than none.
-  The build warns about the skipped sitemap until it's set.
 - **The invite link.** The bot isn't public yet.
 - **Legal text.** Both pages need a real pass before Discord verification.

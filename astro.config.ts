@@ -2,11 +2,10 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
-	// Project site on GitHub Pages, so every URL lives under the repository
-	// name. If a custom domain arrives, `site` becomes that domain and `base`
-	// goes away.
-	site: 'https://rivldy.github.io',
-	base: '/variance-docs',
+	// Cloudflare Pages serves the project from the root of its own subdomain,
+	// so there is deliberately no `base` here. The project name decides that
+	// subdomain; if a custom domain arrives later, only `site` changes.
+	site: 'https://variance-docs.pages.dev',
 	integrations: [
 		starlight({
 			title: 'Variance',
