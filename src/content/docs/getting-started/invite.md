@@ -15,7 +15,7 @@ The bot isn't public yet, so there's no link to paste and this page won't
 invent one. To fill this in, Akbar needs to add the OAuth2 invite URL from the
 Discord Developer Portal, built with the `bot` and `applications.commands`
 scopes and the permissions integer `1374389627910`. That integer is the exact
-set listed on the [permissions page](/getting-started/permissions/), nothing
+set listed on the [permissions page](../../getting-started/permissions/), nothing
 more — if the portal generates a different number, the two have drifted and
 one of them is wrong.
 :::
@@ -27,7 +27,7 @@ Discord's rule, not the bot's, and it's why the server doesn't show up in the
 invite picker if you're only a moderator there.
 
 When Discord shows you the permission list, it should match the
-[permissions page](/getting-started/permissions/) line for line. Administrator
+[permissions page](../../getting-started/permissions/) line for line. Administrator
 isn't on it. Variance never asks for Administrator, Manage Roles, Manage
 Channels, or Mention Everyone, because no feature in the bot needs them.
 
@@ -42,7 +42,7 @@ That's a deliberate default rather than an oversight, and it does mean setup
 isn't something to put off until the weekend. Without a modlog channel the
 reports have nowhere to go, so messages would disappear without a record
 anyone can read. Either set the modlog up straight away — it takes one command,
-and [first setup](/getting-started/first-setup/) walks through it — or, if
+and [first setup](../../getting-started/first-setup/) walks through it — or, if
 you'd rather look around first, run `/modconfig automod toggle enabled:false`
 as your very first command and turn it back on when you're ready.
 
@@ -83,5 +83,5 @@ anything, and nobody else sees it.
 
 ## After it's in
 
-Go to [first setup](/getting-started/first-setup/). The order matters a little:
+Go to [first setup](../../getting-started/first-setup/). The order matters a little:
 modlog first, then automod, then the anime channel if you want one.

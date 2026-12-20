@@ -34,7 +34,7 @@ guess somewhere public.
 
 `/modlog show` tells you where reports currently go, and `/modlog clear` removes
 the saved channel, which puts manual moderation back to refusing. See
-[the modlog](/moderation/modlog/) for what an entry looks like.
+[the modlog](../../moderation/modlog/) for what an entry looks like.
 
 ## 2. Decide who counts as a moderator
 
@@ -52,7 +52,7 @@ whitelist the role instead:
 
 `/modconfig list` shows the current whitelist, `/modconfig remove role:@Moderator`
 takes one role back off, and `/modconfig clear` empties it. Do read the warning
-on the [permissions page](/getting-started/permissions/#who-can-run-what) first,
+on the [permissions page](../../getting-started/permissions/#who-can-run-what) first,
 though: a whitelisted role passes every moderation command, bans included.
 Discord's own permissions are the only way to split that up.
 
@@ -128,7 +128,7 @@ enabled:false` switches the whole thing off for the server, and
 To test it, don't use your own admin account — you're exempt, so nothing will
 happen and you'll conclude the filter is broken. Use an ordinary account in a
 throwaway channel, post something with four mentions in it, and watch the modlog.
-[Automod](/moderation/automod/) covers what each filter deliberately doesn't do.
+[Automod](../../moderation/automod/) covers what each filter deliberately doesn't do.
 
 ## 4. Optional: an anime channel
 
@@ -170,7 +170,7 @@ for them.
 `/animeconfig show` prints the whole configuration, including a warning if the bot
 recently couldn't post to the channel. `/animeconfig disable` stops every scheduled
 post and forgets the channel in one go. See
-[watchlists and alerts](/anime-manga/watchlist-and-alerts/).
+[watchlists and alerts](../../anime-manga/watchlist-and-alerts/).
 
 ## What your members get without any setup
 

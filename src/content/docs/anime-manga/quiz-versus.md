@@ -65,7 +65,7 @@ download here gets the round a different question instead.
 
 Explicit titles follow the usual channel rule, so a regular channel gets
 regular questions. See
-[explicit content and sharing](/anime-manga/explicit-content/).
+[explicit content and sharing](../../anime-manga/explicit-content/).
 
 ### Limits, and what a restart does
 

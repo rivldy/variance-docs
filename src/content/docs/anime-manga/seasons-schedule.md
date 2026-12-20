@@ -36,7 +36,7 @@ since few people have scored anything yet, but it's there if you want it.
 
 There's also `/season digest`, which isn't a browsing command at all: it's an
 admin-only preview of the automatic season digest. See
-[watchlists and alerts](/anime-manga/watchlist-and-alerts/).
+[watchlists and alerts](../../anime-manga/watchlist-and-alerts/).
 
 ## The daily schedule
 
@@ -82,4 +82,4 @@ weekly slot, not a confirmed release, so breaks, specials, and schedule
 changes can move an actual episode without the bot knowing. The countdown is
 when the slot comes round. If you'd rather be told when that happens,
 `/anime follow` posts to your server's announcement channel — that's covered
-in [watchlists and alerts](/anime-manga/watchlist-and-alerts/).
+in [watchlists and alerts](../../anime-manga/watchlist-and-alerts/).

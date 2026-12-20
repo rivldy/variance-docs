@@ -61,7 +61,7 @@ If you run a server with Variance in it, a few things are yours to get right:
 - **Tell your members the bot is there and what it does**, especially that
   auto-mod reads messages to check them against your rules, and that a message
   it acts on gets quoted in your moderation log. The
-  [Privacy Policy](/legal/privacy/) describes exactly what's kept.
+  [Privacy Policy](../../legal/privacy/) describes exactly what's kept.
 - **Keep the moderation log private.** It contains quoted messages and
   moderation reasons. Who can see that channel is your choice and your
   responsibility.
@@ -113,7 +113,7 @@ past a hobby project.
 ## Data
 
 What the bot stores, what it only reads, and what it never collects are in the
-[Privacy Policy](/legal/privacy/). That page is part of these terms, and it's
+[Privacy Policy](../../legal/privacy/). That page is part of these terms, and it's
 the one to read before you add the bot to a server with other people in it.
 
 ## Ending access

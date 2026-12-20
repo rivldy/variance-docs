@@ -7,12 +7,12 @@ sidebar:
 
 The manual commands are the ones a moderator runs deliberately — warn,
 timeout, kick, ban, their reversals, bulk deletion, and the history that ties
-them together. They write to the same per-server history [automod](/moderation/automod/)
+them together. They write to the same per-server history [automod](../../moderation/automod/)
 does, so a member's record doesn't split into "things the bot caught" and
 "things people decided" depending on who's asking.
 
 Every command on this page is server-only, and every one of them refuses to
-run until the server has a [modlog](/moderation/modlog/) it can resolve. That
+run until the server has a [modlog](../../moderation/modlog/) it can resolve. That
 includes `/history`, which only reads. Moderation won't act without somewhere
 to record what it did, and a fresh server gets told to run `/modlog set`
 rather than having the bot guess at a channel.

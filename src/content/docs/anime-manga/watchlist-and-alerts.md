@@ -59,7 +59,7 @@ picks them up where they left off.
 
 The announcement channel's age-restricted flag decides whether explicit titles
 may appear in scheduled posts. See
-[explicit content and sharing](/anime-manga/explicit-content/).
+[explicit content and sharing](../../anime-manga/explicit-content/).
 
 ## When posts actually fire
 

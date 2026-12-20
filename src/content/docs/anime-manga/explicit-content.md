@@ -89,7 +89,7 @@ versus setup. There's nothing there to fat-finger into public.
 the scheduled posts an admin opted a channel into. They need an audience, and
 a private message's buttons wouldn't outlive the interaction anyway. Your own
 quiz answer and result still stay private — see
-[quiz and versus](/anime-manga/quiz-versus/).
+[quiz and versus](../../anime-manga/quiz-versus/).
 
 Discord decides a reply's visibility before the bot knows whether a search
 will turn out ambiguous, so there's no honest "private menu, public result"

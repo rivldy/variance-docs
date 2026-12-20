@@ -46,7 +46,7 @@ direct message intent, so it isn't listening to your DMs, and it doesn't request
 the server members intent either — it looks a person up when a command names
 them, rather than keeping a live roster of everyone. Messages automod catches
 do get quoted into your modlog, with links defanged so a tired moderator can't
-click one at 2am. The [privacy policy](/legal/privacy/) covers what's stored,
+click one at 2am. The [privacy policy](../../legal/privacy/) covers what's stored,
 though it's still a draft.
 
 ## Channel overrides still win

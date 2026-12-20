@@ -62,11 +62,11 @@ you see is the order MyAnimeList gave.
 - **`/anime related`** — sequels, prequels, spin-offs, adaptations, and the
   rest, grouped in reading order rather than the order they arrived in.
 - **`/anime countdown`** — when the next episode airs. This one belongs with
-  [seasons and schedule](/anime-manga/seasons-schedule/), which explains the
+  [seasons and schedule](../../anime-manga/seasons-schedule/), which explains the
   time zone rules behind it.
 
 Recommendations, reviews, and trailers live on the
-[discovery](/anime-manga/discovery/) page.
+[discovery](../../anime-manga/discovery/) page.
 
 ## Manga, characters, people, and studios
 
@@ -84,7 +84,7 @@ are capped at fifteen, as with anime.
   authors in one catalogue, which is why it isn't called `/seiyuu`. The
   optional `credit` option narrows it to voice actors, anime staff, or manga
   authors. Here, anyone with a credit of that kind counts — the
-  `/top people` ranking is stricter, and [discovery](/anime-manga/discovery/)
+  `/top people` ranking is stricter, and [discovery](../../anime-manga/discovery/)
   explains why.
 - **`/studio search name:<text>`** finds studios and producers, then shows the
   one you pick alongside its best-scored work. Studios are listed under their
@@ -114,4 +114,4 @@ can occasionally look slightly behind MyAnimeList itself.
 
 Results are private by default, and explicit genres are filtered by channel.
 Both of those get their own page:
-[explicit content and sharing](/anime-manga/explicit-content/).
+[explicit content and sharing](../../anime-manga/explicit-content/).

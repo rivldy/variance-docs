@@ -9,12 +9,12 @@ The modlog is a channel you choose, and it's where Variance records moderation
 actions and automod hits. It's the first thing worth setting up, because every
 other moderation feature is much harder to trust without a record. In fact the
 bot insists on it: until a server has a log channel the bot can resolve, the
-[manual moderation commands](/moderation/manual-moderation/) refuse to run at
+[manual moderation commands](../../moderation/manual-moderation/) refuse to run at
 all, `/history` included. There's no fallback to the system channel or
 wherever the command happened to be typed, because a log that quietly lands in
 public is worse than being made to choose.
 
-[Automod](/moderation/automod/) is the exception, and not a comfortable one.
+[Automod](../../moderation/automod/) is the exception, and not a comfortable one.
 Without a modlog it still deletes messages, records violations, and times
 people out on escalation; the reports just have nowhere to go. Set the channel
 before you tune anything else.

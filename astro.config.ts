@@ -1,11 +1,12 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// TODO: set `site` once the docs have a real home (GitHub Pages, Cloudflare
-// Pages, or a custom domain). Don't guess a domain here — Starlight uses it
-// for canonical URLs and the sitemap, so a wrong value is worse than none.
-//   site: 'https://example.com',
 export default defineConfig({
+	// Project site on GitHub Pages, so every URL lives under the repository
+	// name. If a custom domain arrives, `site` becomes that domain and `base`
+	// goes away.
+	site: 'https://rivldy.github.io',
+	base: '/variance-docs',
 	integrations: [
 		starlight({
 			title: 'Variance',

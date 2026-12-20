@@ -20,7 +20,7 @@ patterns.
 
 When a message trips a rule, three things happen. The message is deleted, if
 auto-delete is on (it is by default). A report goes to your
-[modlog](/moderation/modlog/), with the rule codes, the channel, whether the
+[modlog](../../moderation/modlog/), with the rule codes, the channel, whether the
 deletion worked, and the message quoted in defanged form. And the violation
 is recorded against the member, which is what [escalation](#escalation)
 counts later. One message can trip several rules at once; it still produces
@@ -214,7 +214,7 @@ A few details decide how this feels in practice:
 
 - **Only the message that trips the rule is deleted.** The five before it
   stay. Automod doesn't go back and clean up the burst; that's what
-  [`/purge`](/moderation/manual-moderation/) is for.
+  [`/purge`](../../moderation/manual-moderation/) is for.
 - **After raw spam trips, that member's counter resets**, so they can talk
   again instead of tripping the rule on every message until the window
   drains. Content violations don't reset the counter — otherwise interleaving
@@ -277,4 +277,4 @@ especially since the original has usually been deleted.
 Finally, automod doesn't need a modlog to run. Without one it still deletes,
 records, and escalates; the reports simply have nowhere to go. That's a bad
 way to operate a filter, because you'll have no idea what it's been catching.
-[Set the modlog up first](/moderation/modlog/).
+[Set the modlog up first](../../moderation/modlog/).
