@@ -1,0 +1,51 @@
+---
+title: Variance
+description: A Discord bot for server moderation and anime & manga.
+template: splash
+hero:
+  tagline: Server moderation that explains itself, plus anime and manga lookup, tracking, and games — in one bot.
+  actions:
+    - text: Get started
+      link: /getting-started/invite/
+      icon: right-arrow
+    - text: Command reference
+      link: /reference/commands/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+:::caution[These docs are a work in progress]
+The structure is in place and the introductions are accurate, but a lot of
+detail is still marked TODO. The command reference in particular will be
+generated from the bot itself, so it isn't here yet.
+:::
+
+<CardGrid>
+	<Card title="Automod" icon="approve-check">
+		Profanity, phishing links, and mention spam, configured per server —
+		including what happens when someone keeps tripping the same rule.
+	</Card>
+	<Card title="Moderation" icon="pencil">
+		Warns with a history you can actually look back on, timeouts, bulk
+		deletion, and a modlog that records what happened.
+	</Card>
+	<Card title="Anime & manga" icon="open-book">
+		Search and look up titles, characters, and people, browse seasons and
+		schedules, and keep a watchlist. Data comes from MyAnimeList via Tenrai.
+	</Card>
+	<Card title="Games for the server" icon="star">
+		A multiple-choice quiz with a server leaderboard, and head-to-head
+		versus polls that survive a bot restart.
+	</Card>
+</CardGrid>
+
+## Where to go next
+
+- New here? Start with [inviting the bot](/getting-started/invite/), then
+  [first setup](/getting-started/first-setup/).
+- Setting up rules? [Automod](/moderation/automod/) covers what each filter
+  does and what it deliberately doesn't do.
+- Here for anime? [Lookup and search](/anime-manga/lookup/) is the main entry
+  point, and [explicit content](/anime-manga/explicit-content/) explains why
+  some genres only show up in age-restricted channels.
