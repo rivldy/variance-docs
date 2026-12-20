@@ -1,0 +1,519 @@
+---
+/**
+ * The landing page's anchor visual: two Discord windows drawn in HTML and
+ * CSS, because there are no product screenshots and inventing one would be
+ * worse than drawing the thing honestly.
+ *
+ * The embed fields follow what the bot actually posts. The automod entry
+ * carries Target and Moderator, a Reason built from the rule code and its
+ * detail, then Details with the code, the channel, what happened to the
+ * message, the quoted message, and the defanged-link note in the bot's own
+ * words. The anime card carries the headline facts `/anime info` shows and
+ * the MyAnimeList credit every one of those cards ends with. Usernames, the
+ * server, and the phishing address are made up; the address uses `.example`
+ * so it can't resolve to anything.
+ *
+ * Decorative as far as assistive technology is concerned? Not quite — the
+ * text is the point, so it stays readable, and the figure says what it is.
+ */
+import Mark from './Mark.astro';
+---
+
+<figure class="v-mock">
+	<figcaption class="sr-only">
+		An illustration of two things Variance posts: an automod report in a
+		modlog channel, and an anime lookup card shared into a channel.
+	</figcaption>
+
+	<div class="v-window v-window--modlog">
+		<div class="v-window__bar">
+			<span class="v-dot"></span><span class="v-dot"></span><span class="v-dot"></span>
+			<span class="v-window__title">Discord</span>
+		</div>
+		<div class="v-window__body">
+			<aside class="v-channels" aria-hidden="true">
+				<p class="v-server">the long table</p>
+				<p class="v-channel-group">Text channels</p>
+				<ul>
+					<li><span>#</span> general</li>
+					<li><span>#</span> anime</li>
+					<li><span>#</span> watch-party</li>
+					<li class="is-active"><span>#</span> modlog</li>
+					<li><span>#</span> staff</li>
+				</ul>
+			</aside>
+
+			<div class="v-feed">
+				<p class="v-feed__head"><span aria-hidden="true">#</span> modlog</p>
+
+				<div class="v-message">
+					<span class="v-avatar"><Mark size={20} /></span>
+					<div class="v-message__main">
+						<p class="v-message__meta">
+							<strong>Variance</strong><span class="v-app">App</span>
+							<time>Today at 02:14</time>
+						</p>
+
+						<div class="v-embed v-embed--automod">
+							<p class="v-embed__author">🤖 Auto-mod</p>
+							<p class="v-embed__title">🤖 Auto-Mod Violation</p>
+
+							<div class="v-fields">
+								<div>
+									<p class="v-field__name">Target</p>
+									<p><span class="v-mention">@nitro-gifts-42</span></p>
+									<p class="v-dim">nitro-gifts-42</p>
+								</div>
+								<div>
+									<p class="v-field__name">Moderator</p>
+									<p>Auto-Mod</p>
+								</div>
+							</div>
+
+							<p class="v-field__name">Reason</p>
+							<blockquote>
+								phishing: lookalike discord domain discord-nitro-free.example
+							</blockquote>
+
+							<p class="v-field__name">Details</p>
+							<p>
+								<code>phishing</code> · in <span class="v-mention">#general</span>
+							</p>
+							<p>Message auto-deleted.</p>
+							<p class="v-embed__sub">Message</p>
+							<blockquote class="v-quote">
+								steam is giving away nitro for free, claim yours before it's gone
+								https:&#8203;//discord-nitro-free.example/claim
+							</blockquote>
+							<p class="v-subtext">
+								Links above are defanged on purpose. Copy the text if you need
+								the address; don't open it.
+							</p>
+							<p class="v-embed__footer">Target 1182047392817364992 · Moderator auto</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="v-window v-window--anime">
+		<div class="v-feed">
+			<p class="v-feed__head"><span aria-hidden="true">#</span> anime</p>
+			<p class="v-slash">
+				<span class="v-avatar v-avatar--user" aria-hidden="true">m</span>
+				<strong>mira</strong> used <code>/anime info</code>
+			</p>
+
+			<div class="v-message">
+				<span class="v-avatar"><Mark size={20} /></span>
+				<div class="v-message__main">
+					<p class="v-message__meta">
+						<strong>Variance</strong><span class="v-app">App</span>
+						<time>Today at 21:03</time>
+					</p>
+
+					<div class="v-embed v-embed--anime">
+						<p class="v-embed__author">🎬 Anime</p>
+						<p class="v-embed__title v-embed__title--link">Cowboy Bebop</p>
+						<p class="v-synopsis">
+							A ragtag crew of bounty hunters chases criminals across the solar
+							system, one bad payday at a time.
+						</p>
+						<div class="v-fields v-fields--three">
+							<div>
+								<p class="v-field__name">Type</p>
+								<p>TV · 26 episodes</p>
+							</div>
+							<div>
+								<p class="v-field__name">Aired</p>
+								<p>1998</p>
+							</div>
+							<div>
+								<p class="v-field__name">Studio</p>
+								<p>Sunrise</p>
+							</div>
+						</div>
+						<p class="v-genres">
+							<span>Action</span><span>Sci-Fi</span>
+						</p>
+						<p class="v-embed__footer">Data from MyAnimeList via Tenrai</p>
+					</div>
+					<p class="v-share-note">
+						Private by default. This one's here because mira passed
+						<code>share:true</code>.
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</figure>
+
+<style>
+	.v-mock {
+		position: relative;
+		margin: 0;
+		text-align: start;
+	}
+
+	/* The one soft glow on the page. */
+	.v-mock::before {
+		content: '';
+		position: absolute;
+		inset: 6% 12% auto;
+		height: 60%;
+		background: radial-gradient(
+			closest-side,
+			rgba(139, 92, 246, 0.34),
+			transparent
+		);
+		filter: blur(48px);
+		pointer-events: none;
+	}
+
+	.v-window {
+		position: relative;
+		border: 1px solid rgba(167, 139, 250, 0.38);
+		border-radius: 0.875rem;
+		background: #313338;
+		color: #dbdee1;
+		overflow: hidden;
+		box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	.v-window__bar {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.625rem 1rem;
+		background: #1e1f22;
+	}
+
+	.v-dot {
+		width: 0.625rem;
+		height: 0.625rem;
+		border-radius: 50%;
+		background: #3f4147;
+	}
+
+	.v-window__title {
+		margin-inline-start: 0.5rem;
+		font-family: var(--v-mono);
+		font-size: 0.6875rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: #949ba4;
+	}
+
+	.v-window__body {
+		display: flex;
+		align-items: stretch;
+	}
+
+	.v-channels {
+		display: none;
+		flex: none;
+		width: 11.5rem;
+		background: #2b2d31;
+		padding: 1rem 0.5rem;
+	}
+
+	@media (min-width: 48rem) {
+		.v-channels {
+			display: block;
+		}
+	}
+
+	.v-server {
+		margin: 0 0.5rem 1.25rem;
+		font-weight: 650;
+		color: #f2f3f5;
+	}
+
+	.v-channel-group {
+		margin: 0 0.5rem 0.375rem;
+		font-size: 0.6875rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: #949ba4;
+	}
+
+	.v-channels ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.v-channels li {
+		padding: 0.3rem 0.5rem;
+		border-radius: 0.25rem;
+		color: #b5bac1;
+		font-weight: 500;
+	}
+
+	.v-channels li span {
+		color: #80848e;
+		margin-inline-end: 0.25rem;
+	}
+
+	.v-channels li.is-active {
+		background: #3f4248;
+		color: #ffffff;
+	}
+
+	.v-feed {
+		flex: 1;
+		min-width: 0;
+		padding: 0 1.25rem 1.5rem;
+	}
+
+	.v-feed__head {
+		margin: 0 -1.25rem 1.25rem;
+		padding: 0.8125rem 1.25rem;
+		border-bottom: 1px solid #232428;
+		font-weight: 700;
+		color: #f2f3f5;
+	}
+
+	.v-feed__head span {
+		color: #80848e;
+		font-weight: 400;
+		margin-inline-end: 0.375rem;
+	}
+
+	.v-message {
+		display: flex;
+		gap: 1rem;
+	}
+
+	.v-avatar {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 50%;
+		background: #2e2450;
+		color: #c4b5fd;
+	}
+
+	.v-avatar--user {
+		width: 1.25rem;
+		height: 1.25rem;
+		background: #14532d;
+		color: #bbf7d0;
+		font-size: 0.6875rem;
+		font-weight: 700;
+	}
+
+	.v-message__main {
+		min-width: 0;
+		flex: 1;
+	}
+
+	.v-message__meta {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 0 0 0.5rem;
+	}
+
+	.v-message__meta strong {
+		color: #f2f3f5;
+		font-weight: 600;
+	}
+
+	.v-message__meta time {
+		font-size: 0.75rem;
+		color: #b5bac1;
+	}
+
+	.v-app {
+		font-size: 0.625rem;
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+		color: #ffffff;
+		background: #5865f2;
+		border-radius: 0.25rem;
+		padding: 0.1rem 0.3rem;
+	}
+
+	.v-embed {
+		background: #2b2d31;
+		border-inline-start: 4px solid var(--v-violet);
+		border-radius: 0.25rem;
+		padding: 0.875rem 1rem 1rem;
+		max-width: 32rem;
+	}
+
+	.v-embed--automod {
+		border-inline-start-color: var(--v-warning);
+	}
+
+	.v-embed--anime {
+		border-inline-start-color: var(--v-anime);
+	}
+
+	.v-embed p {
+		margin: 0 0 0.375rem;
+	}
+
+	.v-embed__author {
+		font-size: 0.75rem;
+		font-weight: 700;
+		color: #f2f3f5;
+	}
+
+	.v-embed__title {
+		font-size: 1rem;
+		font-weight: 700;
+		color: #f2f3f5;
+		margin-bottom: 0.75rem !important;
+	}
+
+	.v-embed__title--link {
+		color: #7cc4ff;
+		margin-bottom: 0.375rem !important;
+	}
+
+	.v-fields {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.75rem 1.5rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.v-fields--three {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.v-field__name {
+		font-size: 0.75rem;
+		font-weight: 700;
+		color: #f2f3f5;
+		margin-bottom: 0.125rem !important;
+		margin-top: 0.625rem;
+	}
+
+	.v-fields .v-field__name {
+		margin-top: 0;
+	}
+
+	.v-dim {
+		color: #b5bac1;
+		font-size: 0.8125rem;
+	}
+
+	.v-mention {
+		background: rgba(88, 101, 242, 0.32);
+		color: #c9cdfb;
+		border-radius: 0.25rem;
+		padding: 0 0.25rem;
+		font-weight: 550;
+		white-space: nowrap;
+	}
+
+	.v-embed code,
+	.v-slash code,
+	.v-share-note code {
+		font-family: var(--v-mono);
+		font-size: 0.8125em;
+		background: #1e1f22;
+		border-radius: 0.25rem;
+		padding: 0.1rem 0.3rem;
+		color: #dbdee1;
+	}
+
+	.v-embed blockquote {
+		margin: 0 0 0.625rem;
+		padding-inline-start: 0.75rem;
+		border-inline-start: 4px solid #4e5058;
+		color: #dbdee1;
+		overflow-wrap: anywhere;
+	}
+
+	.v-embed__sub {
+		font-weight: 700;
+		color: #f2f3f5;
+		margin-top: 0.75rem;
+	}
+
+	.v-subtext {
+		font-size: 0.75rem;
+		color: #b5bac1;
+	}
+
+	.v-embed__footer {
+		font-size: 0.75rem;
+		color: #b5bac1;
+		margin: 0.875rem 0 0 !important;
+	}
+
+	.v-synopsis {
+		color: #dbdee1;
+		margin-bottom: 0.75rem !important;
+	}
+
+	.v-genres {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+		margin-top: 0.75rem;
+	}
+
+	.v-genres span {
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: #c7d2fe;
+		background: rgba(99, 102, 241, 0.22);
+		border-radius: 999px;
+		padding: 0.15rem 0.625rem;
+	}
+
+	.v-slash {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+		margin: 0 0 0.75rem;
+		font-size: 0.8125rem;
+		color: #b5bac1;
+	}
+
+	.v-slash strong {
+		color: #f2f3f5;
+	}
+
+	.v-share-note {
+		margin: 0.625rem 0 0;
+		font-size: 0.8125rem;
+		color: #b5bac1;
+		max-width: 32rem;
+	}
+
+	/* The second window steps in from the right on a wide screen and tucks
+	   just under the first one's edge. It used to overlap properly, until
+	   a screenshot showed it covering the defanged-link note — the one
+	   line in the illustration that's actually the point. On a phone it
+	   simply follows. */
+	.v-window--anime {
+		margin-top: 1.25rem;
+	}
+
+	@media (min-width: 64rem) {
+		.v-window--modlog {
+			width: 78%;
+		}
+
+		.v-window--anime {
+			width: 52%;
+			margin-inline-start: auto;
+			margin-top: -1.25rem;
+		}
+	}
+</style>

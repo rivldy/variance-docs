@@ -1,0 +1,199 @@
+---
+/**
+ * The landing hero. The homepage is the only page that sets `hero` in
+ * frontmatter — but Starlight's generated 404 carries one too, and the
+ * first screenshot pass showed it cheerfully rendering the homepage
+ * headline on a light background. Hence the branch below.
+ *
+ * The headline is the bot's temperament rather than a promise about growth:
+ * manual moderation refuses to run until an admin has chosen a modlog, and
+ * that one rule explains most of the other decisions in the docs. Buttons
+ * come from frontmatter so the destinations stay editable without touching
+ * a component.
+ */
+import DiscordMockup from './DiscordMockup.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const { data } = entry;
+const actions = data.hero?.actions ?? [];
+const is404 = entry.id === '404' || entry.id.endsWith('/404');
+---
+
+{is404 ? (
+	<section class="v-404">
+		<p class="v-eyebrow">404</p>
+		<h1 id="_top" data-page-title>Nothing's written down here.</h1>
+		<p class="v-404__sub">
+			{data.hero?.tagline ?? 'Page not found.'} The section tabs above still work.
+		</p>
+		<div class="v-404__actions">
+			<a href="/" class="v-btn v-btn--primary">Back to the homepage</a>
+			<a href="/getting-started/invite/" class="v-btn v-btn--outline v-btn--docs">Getting started</a>
+		</div>
+	</section>
+) : (
+<section class="v-hero">
+	<div class="v-hero__copy">
+		<p class="v-eyebrow v-hero__eyebrow">Discord bot · Moderation + anime</p>
+		<h1 id="_top" data-page-title>
+			<span class="v-hero__line v-hero__line--violet">It won't ban anyone</span>{' '}
+			<span class="v-hero__line">without writing it down.</span>
+		</h1>
+		<p class="v-hero__sub">
+			Variance moderates a server and looks after its anime habit, in one bot.
+			Automod quotes what it caught with the links defanged, a refusal names the
+			permission that's missing, and anime browsing answers privately until you
+			ask it to share.
+		</p>
+
+		<div class="v-hero__actions">
+			{
+				actions.map((action, index) => (
+					<a
+						href={action.link}
+						class:list={['v-btn', index === 0 ? 'v-btn--primary' : 'v-btn--outline']}
+					>
+						{action.text}
+						{index === 0 && <span aria-hidden="true">→</span>}
+					</a>
+				))
+			}
+		</div>
+
+		<p class="v-hero__note">
+			<span aria-hidden="true">//</span> the bot isn't public yet, so there's no invite
+			link to click
+		</p>
+	</div>
+
+	<DiscordMockup />
+</section>
+)}
+
+<style>
+	.v-hero {
+		position: relative;
+		padding-top: clamp(2.5rem, 6vw, 5rem);
+	}
+
+	/* Dot grid, faded out before it reaches the cards. */
+	.v-hero::before {
+		content: '';
+		position: absolute;
+		inset: -2rem 50% auto;
+		width: 100vw;
+		height: 46rem;
+		transform: translateX(-50%);
+		background-image: radial-gradient(
+			circle,
+			rgba(240, 233, 222, 0.13) 1px,
+			transparent 1px
+		);
+		background-size: 26px 26px;
+		-webkit-mask-image: radial-gradient(
+			ellipse 70% 60% at 50% 0%,
+			#000 30%,
+			transparent 75%
+		);
+		mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+		pointer-events: none;
+	}
+
+	.v-hero__copy {
+		position: relative;
+		text-align: center;
+		max-width: 56rem;
+		margin: 0 auto clamp(3rem, 7vw, 4.5rem);
+	}
+
+	.v-hero__eyebrow {
+		margin: 0 0 1.5rem;
+		color: #c4b5fd;
+	}
+
+	h1 {
+		font-family: var(--v-mono);
+		font-size: clamp(1.875rem, 1.1rem + 3.4vw, 3.75rem);
+		font-weight: 700;
+		letter-spacing: -0.035em;
+		line-height: 1.12;
+		color: #f2ede4;
+		margin: 0;
+	}
+
+	.v-hero__line {
+		display: block;
+		text-wrap: balance;
+	}
+
+	.v-hero__line--violet {
+		color: #a78bfa;
+	}
+
+	.v-hero__sub {
+		margin: 1.75rem auto 0;
+		max-width: 43rem;
+		font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+		line-height: 1.7;
+		color: #b3a99b;
+	}
+
+	.v-hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 2.25rem;
+	}
+
+	.v-hero__note {
+		margin: 1.5rem 0 0;
+		font-family: var(--v-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.02em;
+		color: #9a9186;
+	}
+
+	.v-hero__note span {
+		color: #a78bfa;
+	}
+
+	.v-404 {
+		max-width: 40rem;
+		margin: 0 auto;
+		padding-block: clamp(4rem, 12vw, 8rem);
+		text-align: center;
+	}
+
+	.v-404 h1 {
+		color: var(--sl-color-white);
+		font-size: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+		margin-top: 1.25rem;
+	}
+
+	.v-404__sub {
+		margin: 1.5rem auto 0;
+		line-height: 1.75;
+		color: var(--sl-color-gray-3);
+	}
+
+	.v-404__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 2.25rem;
+	}
+
+	/* The outline button is tuned for the dark homepage; on a docs page it
+	   has to follow the theme instead. */
+	.v-btn--docs {
+		border-color: var(--sl-color-gray-5);
+		color: var(--sl-color-white);
+	}
+
+	.v-btn--docs:hover {
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-white);
+	}
+</style>

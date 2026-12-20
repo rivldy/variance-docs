@@ -103,3 +103,39 @@ domain arrives later, only `site` changes.
 
 - **The invite link.** The bot isn't public yet.
 - **Legal text.** Both pages need a real pass before Discord verification.
+
+## The design, and where it lives
+
+The site borrows its language from kilo.ai — warm neutrals instead of
+Starlight's blue-grey, monospace for display type and labels, hairline
+borders, one accent used sparingly — but the colours are the bot's own, taken
+from its `theme.ts`: violet `#8b5cf6`, with indigo for anime, teal for manga,
+sky for schedules, fuchsia for the quiz. Kilo splits its homepage from its
+docs, and so does this site: the homepage is near-black in both themes, while
+the documentation follows the reader's theme and keeps its body text in a
+readable sans.
+
+- `src/styles/custom.css` holds the tokens and the documentation chrome.
+  Text doesn't use the brand violet directly, because `#8b5cf6` fails WCAG AA
+  for body text on both backgrounds; the file explains the variants.
+- `src/styles/landing.css` is the homepage only. It re-points tokens under
+  `:root:has(.v-landing)`, which is why the header and search come along
+  instead of needing their own dark versions.
+- `src/components/` has three Starlight overrides — `Header` (chrome plus
+  section tabs, reusing Starlight's search and theme picker), `PageTitle`
+  (section eyebrow and the frontmatter description as a lead), and `Hero`
+  (the homepage opening, plus the 404, which Starlight also gives a hero).
+  The Discord illustration is HTML and CSS rather than a screenshot, and its
+  embed fields follow what the bot actually posts.
+- `src/sections.ts` lists the top-level sections for the tabs and eyebrows.
+  Adding a section means touching it as well as the sidebar in
+  `astro.config.ts`.
+
+Fonts are Inter and JetBrains Mono through Fontsource, so a page makes no
+third-party requests.
+
+One trap worth knowing: changing `expressiveCode` in `astro.config.ts` while
+`node_modules/.astro` holds a content cache produces HTML that points at a
+code-block stylesheet the build didn't emit, and every code block renders
+unstyled. A clean install doesn't have the cache, so Cloudflare is fine.
+Locally, delete `node_modules/.astro` and build again.
